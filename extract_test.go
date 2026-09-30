@@ -86,8 +86,7 @@ func TestExtractReportsDecodeError(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), `extract "invoice" arguments`) {
 		t.Fatalf("Extract() error = %v", err)
 	}
-	var syntaxError *json.SyntaxError
-	if !errors.As(err, &syntaxError) {
+	if _, ok := errors.AsType[*json.SyntaxError](err); !ok {
 		t.Fatalf("Extract() error = %v, want json.SyntaxError", err)
 	}
 }

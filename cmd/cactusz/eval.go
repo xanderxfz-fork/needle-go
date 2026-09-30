@@ -242,8 +242,7 @@ func evaluateCases(
 	summary.Passed = summary.CriticalFailures == 0
 	summary.DurationMS = time.Since(started).Milliseconds()
 	if confidenceCount != 0 {
-		average := confidenceTotal / float64(confidenceCount)
-		summary.AverageConfidence = &average
+		summary.AverageConfidence = new(confidenceTotal / float64(confidenceCount))
 	}
 	return report, nil
 }

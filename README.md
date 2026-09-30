@@ -20,7 +20,7 @@ It provides:
 
 ## Install
 
-Requires Go 1.25 or newer.
+Requires Go 1.27 or newer.
 
 ```sh
 go get github.com/zbiljic/cactus-go

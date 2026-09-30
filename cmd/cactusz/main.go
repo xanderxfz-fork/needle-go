@@ -122,8 +122,7 @@ func (a *application) run(ctx context.Context, args []string) int {
 		return 0
 	}
 	fmt.Fprintf(a.stderr, "cactusz: %v\n", err)
-	var usage usageError
-	if errors.As(err, &usage) {
+	if _, ok := errors.AsType[usageError](err); ok {
 		return 2
 	}
 	return 1

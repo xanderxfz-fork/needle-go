@@ -268,18 +268,18 @@ func nativeOutput(api *nativeAPI, operation string, code int32, buffer []byte) (
 	if code < 0 {
 		return nil, api.failure(operation, code, cStringPrefix(buffer))
 	}
-	end := bytes.IndexByte(buffer, 0)
-	if end < 0 {
+	before, _, ok := bytes.Cut(buffer, []byte{0})
+	if !ok {
 		return nil, errors.New("cactus: engine response exceeds buffer")
 	}
-	return buffer[:end], nil
+	return before, nil
 }
 
 // cStringPrefix returns the bytes of buffer before its first NUL, or all of
 // it without one.
 func cStringPrefix(buffer []byte) string {
-	if end := bytes.IndexByte(buffer, 0); end >= 0 {
-		return string(buffer[:end])
+	if before, _, ok := bytes.Cut(buffer, []byte{0}); ok {
+		return string(before)
 	}
 	return string(buffer)
 }
